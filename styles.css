@@ -1,0 +1,204 @@
+body { 
+    font-family: Arial, sans-serif; 
+    background: #eef2f7; 
+    margin: 0; 
+    padding: 20px; 
+  }
+  
+  /* TOPBAR */
+  .topbar { 
+    max-width: 900px; 
+    margin: 0 auto 18px; 
+    display:flex; 
+    justify-content:flex-end; 
+    gap:12px; 
+    align-items:center; 
+  }
+  
+  /* CONTAINER */
+  .container { 
+    max-width: 700px; 
+    margin: auto; 
+    background: white; 
+    padding: 25px; 
+    border-radius: 12px; 
+    box-shadow: 0 5px 18px rgba(0,0,0,0.1); 
+  }
+  
+  /* TITLES */
+  h1, h2 { text-align: center; }
+  .subtitle { text-align: center; color: #666; }
+  
+  /* MOOD BUTTONS */
+  .mood-options { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .mood { 
+    flex: 1; padding: 12px; border-radius: 10px; 
+    border: none; cursor: pointer; font-size: 16px; 
+    transition: 0.2s; color: white; 
+  }
+  .mood[data-mood="Happy"] { background:#f7b731; }
+  .mood[data-mood="Calm"] { background:#45aaf2; }
+  .mood[data-mood="Stressed"] { background:#fc5c65; }
+  .mood[data-mood="Sad"] { background:#778ca3; }
+  .mood[data-mood="Angry"] { background:#eb3b5a; }
+  .mood.active { border: 3px solid black; }
+  
+  textarea { 
+    width: 100%; padding: 10px; 
+    border-radius: 8px; 
+    border: 1px solid #ccc; 
+    height: 90px; resize: none; 
+  }
+  
+  button#saveBtn { 
+    margin-top: 10px; width: 100%; 
+    padding: 12px; border: none; 
+    background: #20bf6b; color: white; 
+    border-radius: 10px; font-size: 16px; 
+    cursor: pointer; 
+  }
+  
+  /* LOG LIST */
+  #logList li { 
+    background: #f1f3f8; padding: 12px; 
+    border-radius: 10px; margin-bottom: 10px; 
+    position: relative; 
+  }
+  .delete-btn { 
+    position: absolute; right: 10px; top: 10px; 
+    background: #eb3b5a; border: none; 
+    color: white; padding: 6px 10px; 
+    border-radius: 6px; cursor: pointer; 
+  }
+  
+  /* EXPORT */
+  .export-row { display:flex; gap:8px; margin-top:12px; }
+  
+  /* LOGIN MODAL */
+  .login-modal {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    transition: 0.4s ease;
+  }
+  .hidden { opacity: 0; pointer-events: none; }
+  
+  .login-card {
+    width: 330px;
+    padding: 25px 28px;
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    border-radius: 16px;
+    backdrop-filter: blur(25px);
+    text-align: center;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  
+  .animate-card {
+    animation: slideDownFade 0.8s ease forwards;
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  
+  @keyframes slideDownFade {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .login-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 12px;
+    outline: none;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    transition: 0.3s;
+  }
+  .login-input:focus {
+    background: rgba(255,255,255,0.35);
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+  }
+  
+  .login-btn, .register-btn {
+    width: 100%; padding: 12px; border-radius: 10px; 
+    border: none; cursor: pointer; font-size: 15px; 
+    margin-top: 8px; transition: 0.25s ease;
+  }
+  .login-btn { background: #4facfe; color:white; }
+  .login-btn:hover { transform: scale(1.04); background: #3d8bfd; }
+  .register-btn { background: rgba(255,255,255,0.35); color:white; }
+  .register-btn:hover { transform: scale(1.04); }
+  
+  
+  @media (max-width:520px){
+    .mood { font-size:14px; }
+  }
+
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: linear-gradient(135deg, #dfe9f3, #ffffff);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+  
+  .user-icon {
+    font-size: 20px;
+  }
+  
+  .user-text {
+    font-size: 14px;
+    color: #444;
+  }
+  
+  
+  .logout-btn {
+    padding: 8px 16px;
+    margin-left: 10px;
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 12px rgba(255,0,0,0.25);
+  }
+  
+  .logout-btn:hover {
+    background: #ff4d4d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255,0,0,0.35);
+  }
+  
+  .logout-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Add this to your styles.css */
+.app-logo {
+    display: block; /* Ensures it takes its own line and allows margin auto for centering */
+    margin: 20px auto 10px auto; /* Centers the logo horizontally, adds top margin, and reduces bottom margin to be closer to subtitle */
+    max-width: 350px; /* Adjust this value as needed. ~350px-450px should be similar to an h1 length */
+    width: 100%; /* Ensures it scales down on smaller screens */
+    height: auto; /* Maintain aspect ratio */
+}
+
+/* Update or add this for h1 elements if they are still used elsewhere */
+h1 { 
+    text-align: center; 
+    font-size: 2.5em; /* Example h1 font size */
+    margin-bottom: 20px;
+}
+  

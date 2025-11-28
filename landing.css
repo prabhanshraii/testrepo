@@ -1,0 +1,114 @@
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    background: #f3f7ff;
+  }
+  
+  /* Animated gradient blobs */
+  .blob {
+    position: fixed;
+    width: 430px;
+    height: 430px;
+    background: radial-gradient(circle, #7ab8ff 0%, #4f74ff 100%);
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.55;
+    animation: floatBlob 12s infinite ease-in-out alternate;
+    z-index: -1;
+  }
+  
+  .blob1 { top: -15%; left: -10%; }
+  .blob2 { bottom: -10%; right: -10%; background: radial-gradient(circle, #ff8da8, #ff4172); }
+  .blob3 { top: 40%; left: 60%; background: radial-gradient(circle, #73ffda, #19cfa7); }
+  
+  @keyframes floatBlob {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(70px) scale(1.2); }
+  }
+  
+  /* Floating emojis */
+  .floating {
+    position: absolute;
+    font-size: 38px;
+    opacity: 0.6;
+    animation: floatY 5s infinite ease-in-out alternate;
+  }
+  
+  .emoji1 { top: 20%; left: 15%; }
+  .emoji2 { top: 55%; left: 10%; animation-duration: 6s; }
+  .emoji3 { top: 25%; right: 12%; animation-duration: 7s; }
+  .emoji4 { bottom: 20%; right: 18%; animation-duration: 5.5s; }
+  .emoji5 { top: 70%; left: 60%; animation-duration: 6.8s; }
+  
+  @keyframes floatY {
+    0% { transform: translateY(0px); opacity: 0.7; }
+    100% { transform: translateY(-35px); opacity: 1; }
+  }
+  
+  /* HERO SECTION */
+  .hero {
+    text-align: center;
+    margin-top: 18vh;
+    padding: 0 20px;
+    animation: fadeUp 1.2s ease forwards;
+    opacity: 0;
+  }
+  
+  @keyframes fadeUp {
+    0% { transform: translateY(40px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  
+  .title {
+    font-size: 48px;
+    line-height: 1.2;
+    color: #222;
+    font-weight: 700;
+  }
+  
+  .title span {
+    background: linear-gradient(to right, #4f74ff, #8aa8ff);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  
+  .subtitle {
+    font-size: 18px;
+    width: 60%;
+    margin: 15px auto;
+    color: #555;
+    line-height: 1.5;
+  }
+  
+  /* CTA BUTTON */
+  .cta-btn {
+    margin-top: 25px;
+    padding: 15px 32px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #4f74ff, #8aa8ff);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(75, 120, 255, 0.35);
+    transition: 0.25s ease;
+  }
+  
+  .cta-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 22px rgba(75, 120, 255, 0.45);
+  }
+  
+  .cta-btn:active {
+    transform: scale(0.97);
+  }
+  
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .title { font-size: 34px; }
+    .subtitle { width: 90%; font-size: 16px; }
+  }
+  

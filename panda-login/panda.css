@@ -1,0 +1,121 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.login-container {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    text-align: center;
+}
+
+/* --- Panda Styling --- */
+.panda-eyes-container {
+    height: 120px;
+    width: 100%;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; 
+}
+
+#panda-image {
+    width: 100px; /* Adjust size to fit your layout */
+    height: auto;
+    /* Transition for smooth head rotation */
+    transition: transform 0.1s ease-out; 
+    will-change: transform; /* Performance optimization */
+}
+
+/* State for 'Eyes Open' (Password Revealed) */
+.login-container.revealed #panda-image {
+    /* 1. Change the image source to the "revealed" version */
+    content: url('panda_revealed.png');
+    
+    /* 2. Resetting cursor tracking rotation when revealed */
+    transform: none !important; 
+    
+    /* 3. Apply a bounce animation when the eyes open */
+    animation: bounce 0.5s;
+}
+
+/* Animation for when the panda is revealed (opens eyes) */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* --- Form Styling --- */
+.login-form h2 {
+    color: #4CAF50;
+    margin-top: 0;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box; 
+}
+
+.password-group {
+    position: relative;
+}
+
+#toggle-password {
+    position: absolute;
+    right: 1px;
+    top: 29px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.2; /* Ensures vertical centering */
+}
+
+#toggle-password:hover {
+    background: #45a049;
+}
+
+.submit-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3;
+}

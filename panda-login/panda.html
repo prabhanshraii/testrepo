@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panda Login</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="panda-eyes-container">
+            <img id="panda-image" src="panda_peeking.png" alt="Cute Panda Watching">
+        </div>
+
+        <form class="login-form">
+            <h2>Panda Security Login</h2>
+
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username">
+            </div>
+
+            <div class="input-group password-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password">
+                <button type="button" id="toggle-password">Reveal</button>
+            </div>
+
+            <button type="submit" class="submit-btn">Login</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script> 
+</body>
+</html>

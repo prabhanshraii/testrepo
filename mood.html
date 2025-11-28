@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mood Logger Pro — Auth & Export</title>
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div id="loginModal" class="login-modal hidden">
+  <div class="login-card animate-card">
+    <h2>Welcome Back 👋</h2>
+    <p class="login-subtitle">Log in to continue tracking your moods</p>
+
+    <input id="authUser" class="login-input" placeholder="Username" />
+    <input id="authPass" class="login-input" type="password" placeholder="Password" />
+
+    <button id="loginBtn" class="login-btn">Login</button>
+    <button id="registerBtn" class="register-btn">Create Account</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <div id="userInfo"></div>
+</div>
+
+<div class="container">
+<img src="mood_pro_logo.png" alt="Mood Logger Pro Logo" class="app-logo"> 
+<p class="subtitle">Track moods • See stats • Reflect better 💛</p>
+
+<div id="appContent">
+
+<h2>Select Mood</h2>
+<div class="mood-options">
+<button class="mood" data-mood="Happy">😊 Happy</button>
+<button class="mood" data-mood="Calm">😌 Calm</button>
+<button class="mood" data-mood="Stressed">😫 Stressed</button>
+<button class="mood" data-mood="Sad">😢 Sad</button>
+<button class="mood" data-mood="Angry">😡 Angry</button>
+</div>
+
+<textarea id="notes" placeholder="Add notes about today's mood..."></textarea>
+<button id="saveBtn">Save Mood</button>
+
+<h2>Your Logs</h2>
+<ul id="logList"></ul>
+
+<h2>Mood Statistics</h2>
+<canvas id="moodChart"></canvas>
+
+<div class="export-row">
+<button id="downloadCSV">Download CSV</button>
+<button id="downloadJSON">Download JSON</button>
+<button id="clearAll">Clear All Logs</button>
+</div>
+
+<h2>Weekly Summary</h2>
+<p id="weeklySummary">Loading...</p>
+
+<h2>Monthly Summary</h2>
+<p id="monthlySummary">Loading...</p>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
